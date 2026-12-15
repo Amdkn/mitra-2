@@ -1,0 +1,22 @@
+name: Autopilote V6
+
+# Installé par V6, le dépôt maître (ADR 0031 d'Amdkn/Aspace-OS-V6-Amadeus-Neo).
+# Les règles vivent dans V6 : une PR verte, sans conflit, sans GO requis et calme depuis 30 minutes
+# est fusionnée seule dans la branche par défaut ; sa branche est supprimée par le réglage du dépôt.
+# Rien n'est jamais fermé. Supprimer ce fichier retire le dépôt de l'autopilote.
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  checks: read
+  statuses: read
+
+jobs:
+  autopilot:
+    uses: Amdkn/Aspace-OS-V6-Amadeus-Neo/.github/workflows/fleet-autopilot.yml@main
